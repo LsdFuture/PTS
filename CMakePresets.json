@@ -1,0 +1,35 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "dev-windows-msvc",
+      "displayName": "PTS Windows MSVC development",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/dev-windows-msvc",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/build/dev-windows-msvc/conan_toolchain.cmake"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "dev-windows-msvc",
+      "configurePreset": "dev-windows-msvc"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "dev-windows-msvc",
+      "configurePreset": "dev-windows-msvc",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

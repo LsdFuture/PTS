@@ -1,0 +1,14 @@
+{
+  "name": "SuiteSparse minimal KLU dependency set",
+  "suite_version": "7.12.2",
+  "klu_version": "2.3.6",
+  "repository": "https://github.com/DrTimothyAldenDavis/SuiteSparse",
+  "tag": "v7.12.2",
+  "commit": "42151688813c45846a597edcb601435a0e38f3dd",
+  "archive_sha256": "d811ace9560f5169a3af8fef436ff03abb59331a491bd49bdab058cfa9317a89",
+  "components": ["SuiteSparse_config", "AMD", "COLAMD", "BTF", "KLU"],
+  "excluded": ["CHOLMOD", "GraphBLAS", "UMFPACK", "SPQR", "GPU components", "MATLAB components", "demos"],
+  "linkage": "shared",
+  "reason": "KLU and BTF are LGPL-2.1-or-later; shared DLL linkage preserves a clear library boundary."
+}
+

@@ -1,0 +1,72 @@
+{
+  "fmpy": "0.3.32",
+  "tests": [
+    {
+      "period_ms": 20,
+      "cycles": 3000,
+      "equal_native20": true,
+      "equal_fmi20": true,
+      "equal_exchange": true,
+      "exchange_points": 3000,
+      "torque_residual_Nm": 2.2628228180110455e-09,
+      "peak_kPa_200ms": 0.0,
+      "peak_kPa_cycle": 0.0
+    },
+    {
+      "period_ms": 100,
+      "cycles": 3000,
+      "equal_native20": true,
+      "equal_fmi20": true,
+      "equal_exchange": true,
+      "exchange_points": 600,
+      "torque_residual_Nm": 2.219167072325945e-09,
+      "peak_kPa_200ms": 14.259904583651572,
+      "peak_kPa_cycle": 14.376128266611136
+    },
+    {
+      "period_ms": 200,
+      "cycles": 3000,
+      "equal_native20": true,
+      "equal_fmi20": true,
+      "equal_exchange": true,
+      "exchange_points": 300,
+      "torque_residual_Nm": 2.204615157097578e-09,
+      "peak_kPa_200ms": 30.733318412409165,
+      "peak_kPa_cycle": 30.884037111695857
+    }
+  ],
+  "delay": {
+    "first_different_end_s": 40.22,
+    "max_demand_error": 0.0033977123979025414,
+    "torque_residual_Nm": 2.2628228180110455e-09,
+    "peak_time_s": 44.42,
+    "peak_cycle": {
+      "speed": 1.0537860196825048,
+      "opening": 0.0037709563153209835,
+      "flow": 0.06852749750924403,
+      "header": 3.6620126616852358,
+      "chest": 17.329523271369748,
+      "alpha": 5.659442920724622e-05,
+      "generator": 1.0554775848572955,
+      "torque": 198.44265742264542
+    },
+    "peak_200ms": {
+      "speed": 1.0496726055796248,
+      "opening": 0.003748328679186952,
+      "flow": 0.06847873752930766,
+      "header": 3.654663053043187,
+      "chest": 17.31512269071955,
+      "alpha": 1.2167510459737407e-05,
+      "generator": 1.0512893542252808,
+      "torque": 197.5600636285526
+    }
+  },
+  "files": {
+    "docs/papers/pts-hybrid-kernel/prototype/reproduction/host.py": "ffdba6bd80915bbaea8d5f7ed2f1784409675d0108247b8a6119b01630f7d100",
+    "docs/papers/pts-hybrid-kernel/prototype/data/tests.json": "c12d351998d6a060c7008e56c4d7e2589ef60e6ba5bf061a55486e127cbd1bfc",
+    "tests/tools/verify_fmu.py": "8f999c5f264fc81347e45b8f435c07e6231a186faba7f99062ba493acd308f91",
+    "tools/package_fmu.py": "5b826120f231911fc9e27f1f2ed412e87a30e312b2efbb1d377e147847f88d86",
+    "src/integration/fmi2_adapter.cpp": "203734c107778b845db75820c4cef78cae008bc34f2cb811dfc7ce657316abad",
+    "tools/package_signal_module.ps1": "65cacbdcf1aacd6798396deb2b305f05767e73f68f9ca8a9362c18282308b80a"
+  }
+}

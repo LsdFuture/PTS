@@ -1,0 +1,96 @@
+{
+  "same_stamp_cli": {
+    "estimated_Nm": [
+      63662.0,
+      63542.0,
+      57295.8,
+      57415.8
+    ],
+    "max_error_Nm": 2.2628228180110455e-09
+  },
+  "external": {
+    "estimated_Nm": [
+      63542.0,
+      63422.0,
+      57415.8,
+      57535.8
+    ],
+    "max_error_Nm": 2.2628228180110455e-09
+  },
+  "grids": {
+    "1-2": {
+      "speed": 0.1340921472594842,
+      "opening": 0.0009556918561064442,
+      "flow": 0.01571497809392497,
+      "header": 1.0169266474675387,
+      "chest": 4.1309145788215105,
+      "alpha": 2.6268001575013855e-06
+    },
+    "2-4": {
+      "speed": 0.0706246047470743,
+      "opening": 0.000491019667558712,
+      "flow": 0.00806516967789861,
+      "header": 0.5240587595440448,
+      "chest": 2.123849444241263,
+      "alpha": 1.3602461885753314e-06
+    },
+    "1-4": {
+      "speed": 0.2047167520065585,
+      "opening": 0.0014467115236651562,
+      "flow": 0.02378014777182358,
+      "header": 1.5409854070115834,
+      "chest": 6.251298787076026,
+      "alpha": 3.987046346076717e-06
+    }
+  },
+  "samples": 300,
+  "edges": {
+    "external": [
+      41.72,
+      54.5
+    ],
+    "external_max_liquid": 0.0004627859172974258,
+    "same_stamp_cli": [
+      41.74,
+      54.52
+    ],
+    "same_stamp_cli_max_liquid": 0.0004627858629936421
+  },
+  "projection": [
+    {
+      "time_s": 41.72,
+      "p_Pa": 6271243.978446202,
+      "post_p_Pa": 6271383.278524102,
+      "alpha": 1.0,
+      "post_alpha": 0.999999
+    },
+    {
+      "time_s": 54.5,
+      "p_Pa": 6417912.940881288,
+      "post_p_Pa": 6417897.797749329,
+      "alpha": 0.9999999019769945,
+      "post_alpha": 1.0
+    }
+  ],
+  "files": {
+    "docs/papers/pts-hybrid-kernel/transient/reproduction/cycle.py": "7b63f779f1f7437be5cd0f0317c57959b07e550770f7d0e871ea4291dfc5fe80",
+    "docs/papers/pts-hybrid-kernel/transient/reproduction/order.py": "30d708de862e149f1472e2ab5009f9376eb5241dcf7056296a396cabc006e3ed",
+    "docs/papers/pts-hybrid-kernel/reproduction/interaction.py": "099fe40622b7d066d12129ecb796bb567e1fb69615cf9e778b3b2dcfab39dec7",
+    "docs/papers/pts-hybrid-kernel/reproduction/study.py": "89d7dbe6651b2db186e725347b3528a03c01a51b4f10401b1e9dcafe0b5f7508",
+    "tests/tools/verify_signal_module.py": "6e2c151b40fdde05656b0ec85e6211501e30046f98c81c85bc84746da61f16c7",
+    "tests/models/M4-SYS01/model.yaml": "9c04c82cad7062c74c28a740ca6ed0088bb39a4f3def36340e31f4c16e259d04",
+    "tests/models/M4-SYS01/initial-condition.sinic": "37e58b30fb70d2381f453c403a632263382a554374237c8cce6d5a8ea9bd1404",
+    "tests/models/M4-SYS01/scenario-runtime.yaml": "73c693d17d52f77dd8485e2f840a7d5ca37f8fc7d839ae79f424849d9a4f5351",
+    "tests/models/M4-SYS01/solver-rt.yaml": "573908ee1e4bcbb574d1b561c12fd553e242bfd87c2b1460d984a8dafca0d5af",
+    "tests/models/M4-SYS01/solver-initialize.yaml": "f31a28b5ec923ecf00de6743dd270b0736997bab9838fc1c27dfe49f2b1c11a8",
+    "tests/models/M4-SYS01/scenario-initialize.yaml": "7ec860c2343fc572a34ccfacff91c1bf78ba4ba89aca6268b8a0ea97b695c5eb",
+    "src/application/signal_module.cpp": "f868c501efba524f4a92dee3562ad1740690d891884fb400e2f1c11de01a4175",
+    "src/runtime/runtime_program.cpp": "7e25b9a74889bdd57437e3e7263677e5a571263535aa6fa9e65429890a5760f4",
+    "src/devices/double_inertia_shaft.cpp": "27e33acedcf24363b2c12d754203271094bc1677db6b4c6cc69ff9b661f97e79",
+    "src/solver/five_equation_network.cpp": "db9e881b5f35044907ebb295e81fbd2fba26a9e0ee5e00c6301644abdb7466cd"
+  },
+  "tables": {
+    "cycle.csv": "7a8e95770857039b8491dce13ee136a1fafebe342c5485b1b9deb03413ea5d77",
+    "differences.csv": "6ea595305b70d9db265b706fc117c676442fdb7dc9f14ed23bd1db778b1b5641"
+  }
+}

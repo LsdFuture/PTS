@@ -1,0 +1,11 @@
+{
+  "name": "SEUIF97",
+  "version": "1.2.2",
+  "repository": "https://github.com/thermalogic/SEUIF97",
+  "tag": "1.2.2",
+  "commit": "243d5ef7c59b9819218665a2c574ca01e572ca71",
+  "archive_sha256": "0cce5c5550cb26faa34335db81d76a7552d98da8462c2a24b9e0df63ca224837",
+  "license": "MIT",
+  "import_policy": "Upstream LICENSE, README.md, and src tree with reviewed local fixes listed in PATCHES.md; project-local CMake wrapper."
+}
+

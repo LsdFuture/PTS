@@ -1,0 +1,6 @@
+# Optional tools for the FMI experiment, plot extraction and figure generation.
+FMPy==0.3.32
+numpy==2.3.5
+pypdf==6.21.4
+Pillow==13.0.0
+reportlab==4.4.9

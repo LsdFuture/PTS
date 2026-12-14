@@ -1,0 +1,1100 @@
+namespace pts.model.ir;
+
+table NodeState {
+  pressure_pa:double;
+  void_fraction:double;
+  vapor_enthalpy_j_kg:double;
+  liquid_enthalpy_j_kg:double;
+}
+
+table FlowState {
+  mass_flow_kg_s:double;
+}
+
+table WallState {
+  temperature_k:double;
+}
+
+table RegulatingValvePoint {
+  opening:double;
+  relative_flow_coefficient:double;
+}
+
+enum RegulatingValveCharacteristic:ubyte {
+  linear = 0,
+  equal_percentage = 1,
+  tabulated = 2
+}
+
+table ActuatedRegulatingValve {
+  id:string (required);
+  block_index:uint;
+  flow_index:uint;
+  actuator_time_constant_s:double;
+  maximum_opening_rate_per_s:double;
+  minimum_opening:double;
+  maximum_opening:double = 1.0;
+  characteristic:RegulatingValveCharacteristic = linear;
+  full_open_loss_coefficient:double;
+  leakage_relative_flow_coefficient:double;
+  rangeability:double = 1.0;
+  characteristic_table:[RegulatingValvePoint] (required);
+  initial_opening:double;
+}
+
+table CheckValve {
+  id:string (required);
+  block_index:uint;
+  flow_index:uint;
+  open_loss_coefficient:double;
+  closed_leakage_relative_flow_coefficient:double;
+  opening_differential_pressure_pa:double;
+  closing_differential_pressure_pa:double;
+  initial_open:bool;
+  initial_switch_count:double;
+  flow_area_m2:double;
+  closure_reverse_velocity_m_s:double;
+  water_hammer_wave_speed_m_s:double;
+  water_hammer_decay_time_s:double;
+  maximum_water_hammer_pressure_pa:double;
+  initial_water_hammer_pressure_pa:double;
+}
+
+table ResistiveGenerator {
+  emf_constant_v_s_rad:double;
+  internal_resistance_ohm:double;
+  load_resistance_ohm:double;
+  minimum_load_resistance_ohm:double;
+  maximum_load_resistance_ohm:double;
+}
+
+table DoubleInertiaTorsionalShaft {
+  id:string (required);
+  block_index:uint;
+  driver_inertia_kg_m2:double;
+  load_inertia_kg_m2:double;
+  torsional_stiffness_nm_rad:double;
+  torsional_damping_nm_s_rad:double;
+  minimum_speed_rad_s:double;
+  maximum_speed_rad_s:double;
+  maximum_relative_angle_rad:double;
+  maximum_torque_nm:double;
+  nominal_speed_rad_s:double;
+  initial_driver_speed_rad_s:double;
+  initial_load_speed_rad_s:double;
+  initial_relative_angle_rad:double;
+  maximum_brake_torque_nm:double;
+  brake_engagement_speed_rad_s:double;
+  initial_driver_brake_reaction_torque_nm:double;
+  initial_load_brake_reaction_torque_nm:double;
+  initial_brake_command_state:double;
+  initial_brake_locked_state:double;
+  driver_shaft_port_ids:[string];
+  load_shaft_port_ids:[string];
+  resistive_generator:ResistiveGenerator;
+}
+
+table IdealShaftConnection {
+  id:string (required);
+  block_index:uint;
+  from_device_id:string (required);
+  from_port_id:string (required);
+  to_device_id:string (required);
+  to_port_id:string (required);
+  maximum_torque_nm:double;
+  nominal_speed_rad_s:double;
+  initial_transmitted_torque_nm:double;
+}
+
+table OpenVesselNozzle {
+  id:string (required);
+  center_height_m:double;
+  diameter_m:double;
+}
+
+table TwoPhaseVesselGeometry {
+  height_m:double;
+  nozzles:[OpenVesselNozzle] (required);
+}
+
+table TwoPhaseControlVolume {
+  id:string (required);
+  block_index:uint;
+  volume_m3:double;
+  elevation_m:double;
+  fluid_port_ids:[string] (required);
+  initial_pressure_pa:double;
+  initial_void_fraction:double;
+  initial_vapor_enthalpy_j_kg:double;
+  initial_liquid_enthalpy_j_kg:double;
+  fluid_system_id:string (required);
+  vessel_geometry:TwoPhaseVesselGeometry;
+}
+
+table ReboilerSide {
+  fluid_system_id:string (required);
+  volume_m3:double;
+  elevation_m:double;
+  height_m:double;
+  inlet_height_m:double;
+  inlet_diameter_m:double;
+  outlet_height_m:double;
+  outlet_diameter_m:double;
+  lower_heat_transfer_height_m:double;
+  upper_heat_transfer_height_m:double;
+  vapor_conductance_w_k:double;
+  liquid_conductance_w_k:double;
+}
+
+table ImmersedReboiler {
+  id:string (required);
+  block_index:uint;
+  hot:ReboilerSide (required);
+  cold:ReboilerSide (required);
+  wall_heat_capacity_j_k:double;
+  minimum_wall_temperature_k:double;
+  maximum_wall_temperature_k:double;
+  nominal_wall_temperature_k:double;
+  maximum_heat_flow_w:double;
+  initial:[double] (required);
+}
+
+table SurgeTankFluidPort {
+  id:string (required);
+  elevation_m:double;
+}
+
+table PointKineticsReactor {
+  id:string (required);
+  block_index:uint;
+  delayed_neutron_fractions:[double] (required);
+  delayed_neutron_decay_constants_per_s:[double] (required);
+  prompt_generation_time_s:double;
+  fuel_heat_capacity_j_k:double;
+  structure_heat_capacity_j_k:double;
+  fuel_to_structure_conductance_w_k:double;
+  fuel_feedback_pcm_per_k:double;
+  structure_feedback_pcm_per_k:double;
+  reference_fuel_temperature_k:double;
+  reference_structure_temperature_k:double;
+  decay_heat_fraction:double;
+  decay_heat_time_constant_s:double;
+  nominal_power_w:double;
+  maximum_power_w:double;
+  minimum_temperature_k:double;
+  maximum_temperature_k:double;
+  minimum_external_reactivity_pcm:double;
+  maximum_external_reactivity_pcm:double;
+  initial:[double] (required);
+}
+
+table HeatPipe {
+  id:string (required);
+  block_index:uint;
+  pipe_count:uint;
+  evaporator_heat_capacity_per_pipe_j_k:double;
+  condenser_heat_capacity_per_pipe_j_k:double;
+  axial_conductance_per_pipe_w_k:double;
+  transport_capacity_per_pipe_w:double;
+  minimum_temperature_k:double;
+  maximum_temperature_k:double;
+  nominal_temperature_k:double;
+  initial:[double] (required);
+}
+
+table SurgeTank {
+  id:string (required);
+  block_index:uint;
+  total_volume_m3:double;
+  cross_section_area_m2:double;
+  bottom_elevation_m:double;
+  minimum_liquid_level_m:double;
+  maximum_liquid_level_m:double;
+  nominal_liquid_level_m:double;
+  reference_cover_gas_pressure_pa:double;
+  cover_gas_polytropic_exponent:double;
+  minimum_cover_gas_pressure_pa:double;
+  maximum_cover_gas_pressure_pa:double;
+  minimum_liquid_temperature_k:double;
+  maximum_liquid_temperature_k:double;
+  nominal_liquid_temperature_k:double;
+  maximum_liquid_mass_flow_kg_s:double;
+  fluid_ports:[SurgeTankFluidPort] (required);
+  initial_cover_gas_pressure_pa:double;
+  initial_liquid_level_m:double;
+  initial_liquid_temperature_k:double;
+  fluid_system_id:string (required);
+}
+
+table ThermalCapacitance {
+  id:string (required);
+  block_index:uint;
+  heat_capacity_j_k:double;
+  minimum_temperature_k:double;
+  maximum_temperature_k:double;
+  nominal_temperature_k:double;
+  thermal_port_ids:[string] (required);
+  initial_temperature_k:double;
+}
+
+enum ThermalTemperatureModel:ubyte {
+  explicit_temperature = 0,
+  vapor_temperature_ph = 1,
+  liquid_temperature_ph = 2,
+  two_phase_volume_weighted_temperature_ph = 3
+}
+
+table ThermalEndpoint {
+  component_id:string (required);
+  port_id:string (required);
+  temperature_model:ThermalTemperatureModel = explicit_temperature;
+}
+
+table VesselHeatContact {
+  lower_height_m:double;
+  upper_height_m:double;
+}
+
+table FiniteThermalConnection {
+  id:string (required);
+  block_index:uint;
+  from_endpoint:ThermalEndpoint (required);
+  to_endpoint:ThermalEndpoint (required);
+  conductance_w_k:double;
+  maximum_heat_flow_w:double;
+  initial_heat_flow_w:double;
+  vessel_contact:VesselHeatContact;
+}
+
+enum FluidEndpointKind:ubyte {
+  network_node = 0,
+  equation_block = 1
+}
+
+enum FluidMedium:ubyte {
+  unspecified = 0,
+  water_steam = 1,
+  carbon_dioxide = 2,
+  helium_xenon_mixture = 3
+}
+
+enum FluidPhaseCapability:ubyte {
+  none = 0,
+  liquid = 1,
+  vapor = 2,
+  liquid_vapor = 3,
+  gas = 4,
+  supercritical = 8,
+  gas_supercritical = 12
+}
+
+table TwoPhaseFluidEndpoint {
+  kind:FluidEndpointKind = network_node;
+  component_id:string (required);
+  port_id:string;
+  medium:FluidMedium = water_steam;
+  phase_capability:FluidPhaseCapability = liquid_vapor;
+}
+
+// Common model-package endpoint contract for single-phase compressible
+// equipment. Endpoint state coordinates are always [pressure_pa,
+// specific_enthalpy_j_kg], and the receiving equipment rows are
+// [total_mass_balance, total_energy_balance]. The first executable users are
+// the fixed-composition helium-xenon and carbon-dioxide control volumes and
+// flow connections.
+table SinglePhaseCompressibleFluidEndpoint {
+  component_id:string (required);
+  port_id:string (required);
+  medium:FluidMedium = carbon_dioxide;
+  phase_capability:FluidPhaseCapability = gas_supercritical;
+}
+
+table HeliumXenonIdealGasConfiguration {
+  helium_mole_fraction:double;
+  xenon_mole_fraction:double;
+  reference_temperature_k:double;
+  reference_pressure_pa:double;
+  minimum_pressure_pa:double;
+  maximum_pressure_pa:double;
+  minimum_temperature_k:double;
+  maximum_temperature_k:double;
+}
+
+// Identifies one connected working-fluid circuit and binds it to one
+// medium/property-backend configuration. Components reference the system id;
+// valve and pump equation types therefore remain medium-independent.
+table FluidSystem {
+  id:string (required);
+  medium:FluidMedium = unspecified;
+  property_backend:string (required);
+  property_configuration:HeliumXenonIdealGasConfiguration;
+}
+
+table SinglePhaseCompressibleControlVolume {
+  id:string (required);
+  block_index:uint;
+  volume_m3:double;
+  elevation_m:double;
+  fluid_port_ids:[string] (required);
+  medium:FluidMedium = helium_xenon_mixture;
+  phase_capability:FluidPhaseCapability = gas;
+  property_backend:string (required);
+  property_configuration:HeliumXenonIdealGasConfiguration;
+  initial_pressure_pa:double;
+  initial_specific_enthalpy_j_kg:double;
+  fluid_system_id:string (required);
+  component_type_id:string (required);
+  input_heat_efficiency:double = 1.0;
+  maximum_input_power_w:double = 1000000000.0;
+  structure_heat_capacity_j_k:double;
+  structure_to_fluid_conductance_w_k:double;
+  minimum_structure_temperature_k:double;
+  maximum_structure_temperature_k:double;
+  nominal_structure_temperature_k:double;
+  initial_structure_temperature_k:double;
+  design_mass_flow_kg_s:double;
+  structure_to_fluid_correlation:RecuperatorSideCorrelation;
+}
+
+table SinglePhaseCompressibleFlowConnection {
+  id:string (required);
+  block_index:uint;
+  from_endpoint:SinglePhaseCompressibleFluidEndpoint (required);
+  to_endpoint:SinglePhaseCompressibleFluidEndpoint (required);
+  flow_inertia_pa_s2_kg:double;
+  linear_resistance_pa_s_kg:double;
+  upwind_smoothing_mass_flow_kg_s:double;
+  maximum_mass_flow_kg_s:double;
+  initial_mass_flow_kg_s:double;
+  fluid_system_id:string (required);
+  valve_flow_area_m2:double;
+  regulating_valve:TwoPhaseConnectionRegulatingValve;
+}
+
+table TwoPhaseConnectionRegulatingValve {
+  characteristic:RegulatingValveCharacteristic = linear;
+  full_open_loss_coefficient:double;
+  leakage_relative_flow_coefficient:double;
+  rangeability:double = 1.0;
+  characteristic_table:[RegulatingValvePoint] (required);
+  minimum_opening:double;
+  maximum_opening:double = 1.0;
+  default_opening:double = 1.0;
+}
+
+table TwoPhaseFlowConnection {
+  id:string (required);
+  block_index:uint;
+  from_endpoint:TwoPhaseFluidEndpoint (required);
+  to_endpoint:TwoPhaseFluidEndpoint (required);
+  length_m:double;
+  hydraulic_diameter_m:double;
+  area_m2:double;
+  roughness_m:double;
+  local_loss_coefficient:double;
+  design_mass_flux_kg_m2_s:double;
+  local_loss_source:string (required);
+  initial_mass_flow_kg_s:double;
+  fluid_system_id:string (required);
+  regulating_valve:TwoPhaseConnectionRegulatingValve;
+  inlet_vapor_pickup_fraction:double = 1.0;
+}
+
+table ShaftPowerEndpoint {
+  component_id:string (required);
+  port_id:string (required);
+}
+
+table SteamTurbineEfficiencyMap {
+  speed_ratios:[double] (required);
+  mass_flow_ratios:[double] (required);
+  isentropic_efficiencies:[double] (required);
+}
+
+table SteamTurbineStageGroup {
+  id:string (required);
+  block_index:uint;
+  inlet_endpoint:TwoPhaseFluidEndpoint (required);
+  outlet_endpoint:TwoPhaseFluidEndpoint (required);
+  shaft_endpoint:ShaftPowerEndpoint (required);
+  design_inlet_pressure_pa:double;
+  design_outlet_pressure_pa:double;
+  design_inlet_temperature_k:double;
+  design_mass_flow_kg_s:double;
+  isentropic_efficiency:double;
+  mechanical_efficiency:double;
+  inlet_wet_steam_trip_quality:double;
+  maximum_mass_flow_kg_s:double;
+  maximum_torque_nm:double;
+  nominal_speed_rad_s:double;
+  initial_mass_flow_kg_s:double;
+  initial_transmitted_torque_nm:double;
+  inlet_wet_steam_alarm_quality:double;
+  minimum_exhaust_quality:double;
+  wetness_efficiency_loss_coefficient:double;
+  efficiency_map:SteamTurbineEfficiencyMap;
+  efficiency_includes_wetness:bool = false;
+}
+
+table MoistureSeparatorReheater {
+  id:string (required);
+  block_index:uint;
+  wet_steam_in_endpoint:TwoPhaseFluidEndpoint (required);
+  reheated_steam_out_endpoint:TwoPhaseFluidEndpoint (required);
+  separator_drain_out_endpoint:TwoPhaseFluidEndpoint (required);
+  heating_steam_in_endpoint:TwoPhaseFluidEndpoint (required);
+  heating_drain_out_endpoint:TwoPhaseFluidEndpoint (required);
+  design_main_steam_mass_flow_kg_s:double;
+  design_main_steam_pressure_drop_pa:double;
+  design_wet_steam_temperature_k:double;
+  separation_efficiency:double;
+  design_heating_steam_mass_flow_kg_s:double;
+  design_heating_steam_pressure_drop_pa:double;
+  design_heating_steam_temperature_k:double;
+  reheat_effectiveness:double;
+  minimum_wet_steam_inlet_quality:double;
+  minimum_reheated_steam_quality:double;
+  maximum_main_steam_mass_flow_kg_s:double;
+  maximum_heating_steam_mass_flow_kg_s:double;
+  maximum_reheated_steam_temperature_k:double;
+  initial_wet_steam_inlet_mass_flow_kg_s:double;
+  initial_separated_drain_mass_flow_kg_s:double;
+  initial_reheated_steam_mass_flow_kg_s:double;
+  initial_heating_steam_mass_flow_kg_s:double;
+  initial_heating_drain_mass_flow_kg_s:double;
+}
+
+table ClosedFeedwaterHeater {
+  id:string (required);
+  block_index:uint;
+  extraction_steam_in_endpoint:TwoPhaseFluidEndpoint (required);
+  drain_out_endpoint:TwoPhaseFluidEndpoint (required);
+  feedwater_in_endpoint:TwoPhaseFluidEndpoint (required);
+  feedwater_out_endpoint:TwoPhaseFluidEndpoint (required);
+  design_extraction_steam_mass_flow_kg_s:double;
+  design_feedwater_mass_flow_kg_s:double;
+  design_steam_side_pressure_drop_pa:double;
+  design_feedwater_pressure_drop_pa:double;
+  design_extraction_steam_temperature_k:double;
+  condensation_effectiveness:double;
+  drain_subcooling_k:double;
+  minimum_extraction_steam_quality:double;
+  maximum_drain_vapor_mass_fraction:double;
+  minimum_feedwater_liquid_mass_fraction:double;
+  minimum_terminal_temperature_difference_k:double;
+  maximum_feedwater_outlet_temperature_k:double;
+  maximum_extraction_steam_mass_flow_kg_s:double;
+  maximum_feedwater_mass_flow_kg_s:double;
+  initial_extraction_steam_mass_flow_kg_s:double;
+  initial_drain_mass_flow_kg_s:double;
+  initial_feedwater_inlet_mass_flow_kg_s:double;
+  initial_feedwater_outlet_mass_flow_kg_s:double;
+  model_variant:string;
+  shell_total_volume_m3:double;
+  shell_cross_section_area_m2:double;
+  minimum_drain_level_m:double;
+  maximum_drain_level_m:double;
+  nominal_drain_level_m:double;
+  minimum_shell_pressure_pa:double;
+  maximum_shell_pressure_pa:double;
+  nominal_shell_pressure_pa:double;
+  design_drain_mass_flow_kg_s:double;
+  design_drain_pressure_drop_pa:double;
+  maximum_drain_mass_flow_kg_s:double;
+  default_drain_valve_opening:double = 1.0;
+  initial_shell_pressure_pa:double;
+  initial_drain_liquid_level_m:double;
+  initial_shell_liquid_enthalpy_j_kg:double;
+  initial_shell_vapor_enthalpy_j_kg:double;
+}
+
+table Deaerator {
+  id:string (required);
+  block_index:uint;
+  fluid_system_id:string (required);
+  total_volume_m3:double;
+  cross_section_area_m2:double;
+  minimum_liquid_level_m:double;
+  maximum_liquid_level_m:double;
+  nominal_liquid_level_m:double;
+  minimum_pressure_pa:double;
+  maximum_pressure_pa:double;
+  nominal_pressure_pa:double;
+  liquid_subcooling_k:double;
+  phase_equilibration_time_s:double;
+  direct_contact_conductance_w_k:double;
+  maximum_total_mass_flow_kg_s:double;
+  initial_pressure_pa:double;
+  initial_liquid_level_fraction:double;
+  drain_flash_separation:bool = false;
+  liquid_outlet_hydrostatic_enabled:bool = false;
+  liquid_outlet_elevation_m:double;
+}
+
+enum PumpCharacteristicMode : byte { design_point = 0, single_speed_curve = 1, multi_speed_curves = 2 }
+
+table PumpSpeedCurve {
+  speed_rad_s:double;
+  volume_flow_m3_s:[double] (required);
+  head_m:[double] (required);
+  hydraulic_efficiency:[double];
+}
+
+table CentrifugalPump {
+  id:string (required);
+  block_index:uint;
+  inlet_endpoint:TwoPhaseFluidEndpoint (required);
+  outlet_endpoint:TwoPhaseFluidEndpoint (required);
+  shaft_endpoint:ShaftPowerEndpoint (required);
+  design_volume_flow_m3_s:double;
+  design_head_m:double;
+  design_speed_rad_s:double;
+  shutoff_head_ratio:double;
+  hydraulic_efficiency:double;
+  minimum_liquid_mass_fraction:double;
+  maximum_mass_flow_kg_s:double;
+  maximum_torque_nm:double;
+  nominal_speed_rad_s:double;
+  initial_mass_flow_kg_s:double;
+  initial_transmitted_torque_nm:double;
+  design_required_npsh_m:double;
+  minimum_cavitation_head_factor:double = 0.1;
+  characteristic_mode:PumpCharacteristicMode = design_point;
+  affinity_scaling:bool = true;
+  curves:[PumpSpeedCurve];
+  npsh_reference_volume_flow_m3_s:double;
+  npsh_reference_speed_rad_s:double;
+}
+
+// Row-major map data: corrected speed is the outer axis and corrected mass
+// flow is the inner axis. Production rotating machines reject extrapolation.
+table CompressibleRotatingMachinePerformanceMap {
+  corrected_speed_ratios:[double] (required);
+  corrected_mass_flow_ratios:[double] (required);
+  pressure_ratios:[double] (required);
+  isentropic_efficiencies:[double] (required);
+}
+
+table CompressibleRotatingMachineReferenceState {
+  inlet_pressure_pa:double;
+  inlet_temperature_k:double;
+  mass_flow_kg_s:double;
+  speed_rad_s:double;
+}
+
+table CompressibleGasCompressor {
+  id:string (required);
+  block_index:uint;
+  inlet_endpoint:SinglePhaseCompressibleFluidEndpoint (required);
+  outlet_endpoint:SinglePhaseCompressibleFluidEndpoint (required);
+  shaft_endpoint:ShaftPowerEndpoint (required);
+  performance_map:CompressibleRotatingMachinePerformanceMap (required);
+  reference_state:CompressibleRotatingMachineReferenceState (required);
+  mechanical_efficiency:double;
+  maximum_mass_flow_kg_s:double;
+  maximum_torque_nm:double;
+  initial_mass_flow_kg_s:double;
+  initial_transmitted_torque_nm:double;
+  fluid_system_id:string (required);
+}
+
+table CompressibleGasTurbine {
+  id:string (required);
+  block_index:uint;
+  inlet_endpoint:SinglePhaseCompressibleFluidEndpoint (required);
+  outlet_endpoint:SinglePhaseCompressibleFluidEndpoint (required);
+  shaft_endpoint:ShaftPowerEndpoint (required);
+  performance_map:CompressibleRotatingMachinePerformanceMap (required);
+  reference_state:CompressibleRotatingMachineReferenceState (required);
+  mechanical_efficiency:double;
+  maximum_mass_flow_kg_s:double;
+  maximum_torque_nm:double;
+  initial_mass_flow_kg_s:double;
+  initial_transmitted_torque_nm:double;
+  fluid_system_id:string (required);
+}
+
+enum HeatExchangerFlowArrangement:ubyte {
+  co_current = 0,
+  counter_current = 1
+}
+
+enum SinglePhaseHeatTransferModel:ubyte {
+  design_point_power_law = 0,
+  reynolds_prandtl = 1
+}
+
+enum PhaseChangeHeatTransferModel:ubyte {
+  nusselt_film_condensation = 0,
+  rohsenow_nucleate_boiling = 1
+}
+
+table PhaseChangeHeatTransferCorrelation {
+  model:PhaseChangeHeatTransferModel = nusselt_film_condensation;
+  reference_pressure_pa:double;
+  reference_wall_temperature_k:double;
+  boiling_prandtl_exponent:double = 1.0;
+  minimum_temperature_difference_k:double = 0.25;
+  minimum_heat_transfer_multiplier:double = 0.05;
+  maximum_heat_transfer_multiplier:double = 5.0;
+}
+
+table TwoSideHeatTransferGeometry {
+  first_side_area_m2:double;
+  second_side_area_m2:double;
+  first_side_fouling_resistance_m2_k_w:double;
+  second_side_fouling_resistance_m2_k_w:double;
+  wall_thermal_resistance_k_w:double;
+}
+
+table TwoStreamHeatExchanger {
+  id:string (required);
+  block_index:uint;
+  hot_inlet_endpoint:TwoPhaseFluidEndpoint (required);
+  hot_outlet_endpoint:TwoPhaseFluidEndpoint (required);
+  cold_inlet_endpoint:TwoPhaseFluidEndpoint (required);
+  cold_outlet_endpoint:TwoPhaseFluidEndpoint (required);
+  segment_count:uint;
+  flow_arrangement:HeatExchangerFlowArrangement = counter_current;
+  hot_side_conductance_w_k:double;
+  cold_side_conductance_w_k:double;
+  wall_heat_capacity_j_k:double;
+  hot_design_mass_flow_kg_s:double;
+  cold_design_mass_flow_kg_s:double;
+  hot_design_pressure_drop_pa:double;
+  cold_design_pressure_drop_pa:double;
+  maximum_hot_mass_flow_kg_s:double;
+  maximum_cold_mass_flow_kg_s:double;
+  minimum_liquid_mass_fraction:double;
+  minimum_wall_temperature_k:double;
+  maximum_wall_temperature_k:double;
+  nominal_wall_temperature_k:double;
+  initial_hot_mass_flow_kg_s:double;
+  initial_cold_mass_flow_kg_s:double;
+  initial_hot_segment_outlet_enthalpy_j_kg:[double] (required);
+  initial_cold_segment_outlet_enthalpy_j_kg:[double] (required);
+  initial_wall_temperature_k:[double] (required);
+  hot_side_correlation:RecuperatorSideCorrelation;
+  cold_side_correlation:RecuperatorSideCorrelation;
+  heat_transfer_geometry:TwoSideHeatTransferGeometry;
+  drain_cooling:bool = false;
+}
+
+table RecuperatorSideCorrelation {
+  reference_pressure_pa:double;
+  reference_temperature_k:double;
+  heat_transfer_mass_flow_exponent:double;
+  heat_transfer_temperature_exponent:double;
+  heat_transfer_pressure_exponent:double;
+  pressure_drop_mass_flow_exponent:double;
+  pressure_drop_temperature_exponent:double;
+  pressure_drop_pressure_exponent:double;
+  heat_transfer_model:SinglePhaseHeatTransferModel = design_point_power_law;
+  flow_area_m2:double;
+  hydraulic_diameter_m:double;
+  minimum_heat_transfer_multiplier:double = 0.05;
+  maximum_heat_transfer_multiplier:double = 5.0;
+}
+
+table MultiMediumRecuperator {
+  id:string (required);
+  block_index:uint;
+  hot_fluid_system_id:string (required);
+  cold_fluid_system_id:string (required);
+  hot_inlet_endpoint:SinglePhaseCompressibleFluidEndpoint (required);
+  hot_outlet_endpoint:SinglePhaseCompressibleFluidEndpoint (required);
+  cold_inlet_endpoint:SinglePhaseCompressibleFluidEndpoint (required);
+  cold_outlet_endpoint:SinglePhaseCompressibleFluidEndpoint (required);
+  segment_count:uint;
+  flow_arrangement:HeatExchangerFlowArrangement = counter_current;
+  hot_side_conductance_w_k:double;
+  cold_side_conductance_w_k:double;
+  wall_heat_capacity_j_k:double;
+  hot_design_mass_flow_kg_s:double;
+  cold_design_mass_flow_kg_s:double;
+  hot_design_pressure_drop_pa:double;
+  cold_design_pressure_drop_pa:double;
+  maximum_hot_mass_flow_kg_s:double;
+  maximum_cold_mass_flow_kg_s:double;
+  minimum_wall_temperature_k:double;
+  maximum_wall_temperature_k:double;
+  nominal_wall_temperature_k:double;
+  hot_side_correlation:RecuperatorSideCorrelation;
+  cold_side_correlation:RecuperatorSideCorrelation;
+  initial_hot_mass_flow_kg_s:double;
+  initial_cold_mass_flow_kg_s:double;
+  initial_hot_segment_outlet_enthalpy_j_kg:[double] (required);
+  initial_cold_segment_outlet_enthalpy_j_kg:[double] (required);
+  initial_wall_temperature_k:[double] (required);
+  heat_transfer_geometry:TwoSideHeatTransferGeometry;
+}
+
+table OnceThroughSteamGenerator {
+  id:string (required);
+  block_index:uint;
+  primary_in_endpoint:TwoPhaseFluidEndpoint (required);
+  primary_out_endpoint:TwoPhaseFluidEndpoint (required);
+  feedwater_in_endpoint:TwoPhaseFluidEndpoint (required);
+  steam_out_endpoint:TwoPhaseFluidEndpoint (required);
+  segment_count:uint;
+  flow_arrangement:HeatExchangerFlowArrangement = counter_current;
+  primary_side_conductance_w_k:double;
+  secondary_side_conductance_w_k:double;
+  tube_wall_heat_capacity_j_k:double;
+  secondary_heated_volume_m3:double;
+  secondary_flow_length_m:double;
+  secondary_hydraulic_diameter_m:double;
+  secondary_flow_area_m2:double;
+  secondary_absolute_roughness_m:double;
+  secondary_local_loss_coefficient:double;
+  secondary_flow_inertia_pa_s2_kg:double;
+  design_primary_mass_flow_kg_s:double;
+  design_secondary_mass_flow_kg_s:double;
+  design_primary_pressure_drop_pa:double;
+  maximum_primary_mass_flow_kg_s:double;
+  maximum_secondary_mass_flow_kg_s:double;
+  minimum_external_liquid_mass_fraction:double;
+  minimum_secondary_pressure_pa:double;
+  maximum_secondary_pressure_pa:double;
+  minimum_secondary_enthalpy_j_kg:double;
+  maximum_secondary_enthalpy_j_kg:double;
+  minimum_wall_temperature_k:double;
+  maximum_wall_temperature_k:double;
+  nominal_wall_temperature_k:double;
+  secondary_boiling_correlation:PhaseChangeHeatTransferCorrelation;
+  initial_primary_mass_flow_kg_s:double;
+  initial_secondary_face_mass_flow_kg_s:[double] (required);
+  initial_secondary_segment_pressure_pa:[double] (required);
+  initial_secondary_segment_enthalpy_j_kg:[double] (required);
+  initial_primary_segment_outlet_enthalpy_j_kg:[double] (required);
+  initial_wall_temperature_k:[double] (required);
+  heat_transfer_geometry:TwoSideHeatTransferGeometry;
+}
+
+enum CondenserAirRemovalModel:ubyte {
+  prescribed_mass_flow = 0,
+  pressure_capacity_curve = 1,
+  none = 2
+}
+
+table CondenserNoncondensableGas {
+  ingress_temperature_k:double;
+  default_ingress_mass_flow_kg_s:double;
+  default_extraction_mass_flow_kg_s:double;
+  maximum_ingress_mass_flow_kg_s:double;
+  maximum_extraction_mass_flow_kg_s:double;
+  maximum_partial_pressure_pa:double;
+  heat_transfer_degradation_coefficient:double;
+  heat_transfer_degradation_exponent:double;
+  minimum_heat_transfer_multiplier:double;
+  air_removal_model:CondenserAirRemovalModel = prescribed_mass_flow;
+  air_removal_default_command:double = 1.0;
+  air_removal_rated_extraction_mass_flow_kg_s:double;
+  air_removal_reference_noncondensable_partial_pressure_pa:double;
+  air_removal_capacity_pressure_exponent:double = 1.0;
+}
+
+table ShellAndTubeSurfaceCondenser {
+  id:string (required);
+  block_index:uint;
+  exhaust_steam_in_endpoint:TwoPhaseFluidEndpoint (required);
+  condensate_out_endpoint:TwoPhaseFluidEndpoint (required);
+  cooling_water_in_endpoint:TwoPhaseFluidEndpoint (required);
+  cooling_water_out_endpoint:TwoPhaseFluidEndpoint (required);
+  tube_pass_count:uint;
+  segments_per_pass:uint;
+  steam_side_conductance_w_k:double;
+  cooling_water_side_conductance_w_k:double;
+  tube_wall_heat_capacity_j_k:double;
+  shell_volume_m3:double;
+  hotwell_cross_section_area_m2:double;
+  minimum_hotwell_level_m:double;
+  maximum_hotwell_level_m:double;
+  nominal_hotwell_level_m:double;
+  design_steam_mass_flow_kg_s:double;
+  design_condensate_mass_flow_kg_s:double;
+  design_cooling_water_mass_flow_kg_s:double;
+  design_steam_pressure_drop_pa:double;
+  design_condensate_pressure_drop_pa:double;
+  design_cooling_water_pressure_drop_pa:double;
+  maximum_steam_mass_flow_kg_s:double;
+  maximum_condensate_mass_flow_kg_s:double;
+  maximum_cooling_water_mass_flow_kg_s:double;
+  minimum_inlet_vapor_mass_fraction:double;
+  minimum_liquid_mass_fraction:double;
+  minimum_shell_pressure_pa:double;
+  maximum_shell_pressure_pa:double;
+  minimum_wall_temperature_k:double;
+  maximum_wall_temperature_k:double;
+  nominal_wall_temperature_k:double;
+  steam_side_correlation:PhaseChangeHeatTransferCorrelation;
+  initial_shell_pressure_pa:double;
+  initial_hotwell_liquid_mass_kg:double;
+  initial_steam_mass_flow_kg_s:double;
+  initial_condensate_mass_flow_kg_s:double;
+  initial_cooling_water_mass_flow_kg_s:double;
+  initial_cooling_water_segment_outlet_enthalpy_j_kg:[double] (required);
+  initial_wall_temperature_k:[double] (required);
+  heat_transfer_geometry:TwoSideHeatTransferGeometry;
+  cooling_water_side_correlation:RecuperatorSideCorrelation;
+  noncondensable_gas:CondenserNoncondensableGas;
+  initial_steam_partial_pressure_pa:double;
+  initial_noncondensable_partial_pressure_pa:double;
+  initial_noncondensable_gas_mass_kg:double;
+  external_air_removal_connected:bool = false;
+}
+
+enum CondenserAirRemovalTechnology:ubyte {
+  steam_jet_air_ejector = 0,
+  liquid_ring_vacuum_pump = 1
+}
+
+table CondenserAirRemovalDevice {
+  id:string (required);
+  block_index:uint;
+  condenser_id:string (required);
+  condenser_block_index:uint;
+  technology:CondenserAirRemovalTechnology = steam_jet_air_ejector;
+  default_command:double = 1.0;
+  rated_extraction_mass_flow_kg_s:double;
+  maximum_extraction_mass_flow_kg_s:double;
+  reference_noncondensable_partial_pressure_pa:double;
+  capacity_pressure_exponent:double = 1.0;
+  rated_motive_steam_mass_flow_kg_s:double;
+  reference_motive_steam_pressure_pa:double = 600000.0;
+  motive_steam_pressure_exponent:double = 1.0;
+  minimum_motive_steam_capacity_multiplier:double = 0.25;
+  maximum_motive_steam_capacity_multiplier:double = 2.0;
+  rated_electrical_power_w:double;
+  minimum_running_power_fraction:double;
+  rated_seal_water_mass_flow_kg_s:double;
+  initial_extraction_mass_flow_kg_s:double;
+  motive_steam_in_endpoint:TwoPhaseFluidEndpoint;
+}
+
+table PwrUTubeSteamGenerator {
+  id:string (required);
+  block_index:uint;
+  primary_in_endpoint:TwoPhaseFluidEndpoint (required);
+  primary_out_endpoint:TwoPhaseFluidEndpoint (required);
+  feedwater_in_endpoint:TwoPhaseFluidEndpoint (required);
+  steam_out_endpoint:TwoPhaseFluidEndpoint (required);
+  blowdown_out_endpoint:TwoPhaseFluidEndpoint (required);
+  primary_segment_count:uint;
+  secondary_riser_segment_count:uint;
+  primary_side_conductance_w_k:double;
+  secondary_side_conductance_w_k:double;
+  tube_wall_heat_capacity_j_k:double;
+  steam_space_volume_m3:double;
+  riser_volume_m3:double;
+  level_reference_area_m2:double;
+  minimum_true_level_m:double;
+  maximum_true_level_m:double;
+  nominal_true_level_m:double;
+  indicated_level_swell_coefficient:double;
+  circulation_height_m:double;
+  circulation_absolute_roughness_m:double;
+  downcomer_flow_length_m:double;
+  downcomer_hydraulic_diameter_m:double;
+  downcomer_flow_area_m2:double;
+  downcomer_local_loss_coefficient:double;
+  lower_plenum_flow_area_m2:double;
+  lower_plenum_local_loss_coefficient:double;
+  riser_flow_length_m:double;
+  riser_hydraulic_diameter_m:double;
+  riser_flow_area_m2:double;
+  riser_local_loss_coefficient:double;
+  circulation_inertia_pa_s2_kg:double;
+  void_fraction_relaxation_s:double;
+  riser_slip_ratio:double;
+  secondary_preheater_conductance_fraction:double;
+  preheater_residence_time_s:double;
+  separator_liquid_removal_efficiency:double;
+  separator_liquid_residence_time_s:double;
+  separator_carryover_response_time_s:double;
+  separator_pressure_equalization_time_s:double = 0.5;
+  design_primary_mass_flow_kg_s:double;
+  design_feedwater_mass_flow_kg_s:double;
+  design_steam_mass_flow_kg_s:double;
+  design_blowdown_mass_flow_kg_s:double;
+  design_circulation_mass_flow_kg_s:double;
+  design_primary_pressure_drop_pa:double;
+  design_feedwater_pressure_drop_pa:double;
+  design_steam_pressure_drop_pa:double;
+  design_circulation_pressure_drop_pa:double;
+  maximum_primary_mass_flow_kg_s:double;
+  maximum_feedwater_mass_flow_kg_s:double;
+  maximum_steam_mass_flow_kg_s:double;
+  maximum_blowdown_mass_flow_kg_s:double;
+  maximum_circulation_mass_flow_kg_s:double;
+  minimum_external_liquid_mass_fraction:double;
+  minimum_steam_vapor_mass_fraction:double;
+  minimum_secondary_pressure_pa:double;
+  maximum_secondary_pressure_pa:double;
+  minimum_riser_void_fraction:double;
+  maximum_riser_void_fraction:double;
+  minimum_wall_temperature_k:double;
+  maximum_wall_temperature_k:double;
+  nominal_wall_temperature_k:double;
+  boiling_side_correlation:PhaseChangeHeatTransferCorrelation;
+  initial_secondary_pressure_pa:double;
+  initial_secondary_liquid_mass_kg:double;
+  initial_preheater_liquid_mass_kg:double;
+  initial_preheater_liquid_enthalpy_j_kg:double;
+  initial_separator_liquid_mass_kg:double;
+  initial_separator_liquid_enthalpy_j_kg:double;
+  initial_downcomer_liquid_mass_kg:double;
+  initial_downcomer_liquid_enthalpy_j_kg:double;
+  initial_separator_vapor_pressure_pa:double;
+  initial_separator_vapor_enthalpy_j_kg:double;
+  initial_separator_outlet_vapor_mass_fraction:double;
+  initial_primary_mass_flow_kg_s:double;
+  initial_feedwater_mass_flow_kg_s:double;
+  initial_steam_mass_flow_kg_s:double;
+  initial_blowdown_mass_flow_kg_s:double;
+  initial_circulation_mass_flow_kg_s:double;
+  initial_riser_segment_void_fraction:[double] (required);
+  initial_primary_segment_outlet_enthalpy_j_kg:[double] (required);
+  initial_wall_temperature_k:[double] (required);
+  heat_transfer_geometry:TwoSideHeatTransferGeometry;
+  downcomer_volume_m3:double;
+}
+
+enum NodePhaseConstraint:ubyte {
+  automatic = 0,
+  liquid_only = 1,
+  vapor_only = 2
+}
+
+table Node {
+  id:string (required);
+  volume_m3:double;
+  elevation_m:double;
+  initial:NodeState (required);
+  phase_change:PhaseChangeClosure;
+  fluid_system_id:string (required);
+  phase_constraint:NodePhaseConstraint = automatic;
+}
+
+table Flow {
+  id:string (required);
+  from_node:uint;
+  to_node:uint;
+  length_m:double;
+  hydraulic_diameter_m:double;
+  area_m2:double;
+  roughness_m:double;
+  local_loss_coefficient:double;
+  design_mass_flux_kg_m2_s:double;
+  local_loss_source:string (required);
+  initial:FlowState (required);
+  fluid_system_id:string (required);
+}
+
+table HeatWall {
+  id:string (required);
+  node_index:uint;
+  heat_capacity_j_k:double;
+  vapor_conductance_w_k:double;
+  liquid_conductance_w_k:double;
+  initial:WallState (required);
+}
+
+table CscPattern {
+  column_offsets:[uint] (required);
+  row_indices:[uint] (required);
+}
+
+table PhaseChangeClosure {
+  enabled:bool;
+  evaporation_relaxation_s:double;
+  condensation_relaxation_s:double;
+}
+
+enum DriftFluxMode:ubyte {
+  homogeneous = 0,
+  ishii_harmathy = 1
+}
+
+table DriftFluxClosure {
+  mode:DriftFluxMode = homogeneous;
+}
+
+enum BoundaryPortKind:ubyte {
+  prescribed_state = 0,
+  prescribed_flow_state = 1
+}
+
+table BoundaryPort {
+  id:string (required);
+  kind:BoundaryPortKind = prescribed_state;
+  node_index:uint;
+  flow_index:int = -1;
+}
+
+// Independent quasi-static electromechanical converters (IR 64).
+table ElectricalMachine {
+  id:string (required);
+  block_index:uint;
+  generator:bool;
+  emf_constant_v_s_rad:double;
+  internal_resistance_ohm:double;
+  maximum_speed_rad_s:double;
+  nominal_speed_rad_s:double;
+  maximum_torque_nm:double;
+  default_torque_nm:double;
+  load_resistance_ohm:double;
+  minimum_load_resistance_ohm:double;
+  maximum_load_resistance_ohm:double;
+  initial_speed_rpm:double;
+}
+
+table ModelIr {
+  source_schema_version:uint = 1;
+  model_ir_version:uint = 54;
+  platform_api_version:uint = 1;
+  component_library_version:string (required);
+  model_id:string (required);
+  property_backend:string (required);
+  nodes:[Node] (required);
+  flows:[Flow] (required);
+  csc_pattern:CscPattern (required);
+  phase_change:PhaseChangeClosure (required);
+  drift_flux:DriftFluxClosure (required);
+  interfacial_heat_w_m3_k:double;
+  boundary_ports:[BoundaryPort] (required);
+  heat_walls:[HeatWall] (required);
+  actuated_regulating_valves:[ActuatedRegulatingValve] (required);
+  check_valves:[CheckValve] (required);
+  double_inertia_torsional_shafts:[DoubleInertiaTorsionalShaft] (required);
+  ideal_shaft_connections:[IdealShaftConnection] (required);
+  two_phase_control_volumes:[TwoPhaseControlVolume] (required);
+  surge_tanks:[SurgeTank] (required);
+  deaerators:[Deaerator] (required);
+  two_phase_flow_connections:[TwoPhaseFlowConnection] (required);
+  thermal_capacitances:[ThermalCapacitance] (required);
+  finite_thermal_connections:[FiniteThermalConnection] (required);
+  steam_turbine_stage_groups:[SteamTurbineStageGroup] (required);
+  moisture_separator_reheaters:[MoistureSeparatorReheater] (required);
+  closed_feedwater_heaters:[ClosedFeedwaterHeater] (required);
+  centrifugal_pumps:[CentrifugalPump] (required);
+  compressible_gas_compressors:[CompressibleGasCompressor] (required);
+  compressible_gas_turbines:[CompressibleGasTurbine] (required);
+  two_stream_heat_exchangers:[TwoStreamHeatExchanger] (required);
+  multi_medium_recuperators:[MultiMediumRecuperator] (required);
+  once_through_steam_generators:[OnceThroughSteamGenerator] (required);
+  shell_and_tube_surface_condensers:[ShellAndTubeSurfaceCondenser] (required);
+  condenser_air_removal_devices:[CondenserAirRemovalDevice] (required);
+  pwr_u_tube_steam_generators:[PwrUTubeSteamGenerator] (required);
+  single_phase_compressible_control_volumes:[SinglePhaseCompressibleControlVolume] (required);
+  single_phase_compressible_flow_connections:[SinglePhaseCompressibleFlowConnection] (required);
+  fluid_systems:[FluidSystem] (required);
+  immersed_reboilers:[ImmersedReboiler];
+  point_kinetics_reactors:[PointKineticsReactor];
+  heat_pipes:[HeatPipe];
+  electrical_machines:[ElectricalMachine];
+}
+
+root_type ModelIr;
+file_identifier "PTSI";
+file_extension "simir";

@@ -1,0 +1,4 @@
+# Study fingerprints and archived CSVs are byte-sensitive across checkouts.
+* -text
+third_party/** linguist-vendored
+*.csv linguist-generated

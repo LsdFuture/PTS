@@ -1,0 +1,11 @@
+{
+  "name": "Modelica Association FMI headers",
+  "version": "2.0.5",
+  "source": "https://github.com/modelica/fmi-standard/tree/v2.0.5/headers",
+  "license": "BSD-2-Clause; full notice retained in each header",
+  "files": {
+    "include/fmi2Functions.h": "718e970643d69a7f368519eefd1cab3adbf71ccb373b77761da89898de93b30b",
+    "include/fmi2FunctionTypes.h": "1100ef3a1b50d500887106c88dc126ab064da78884f3b1ca73bbacfebc069d68",
+    "include/fmi2TypesPlatform.h": "2771621d6384562ff9de617fcb83c12bb4d4906645768d02779d1f66b31b315b"
+  }
+}

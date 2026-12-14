@@ -1,0 +1,200 @@
+{
+  "schema_version": 2,
+  "duration_s": 1200,
+  "sample_period_s": 0.02,
+  "boundary_programs": [
+    {
+      "boundary_id": "primary_inlet_state",
+      "interpolation": "linear",
+      "points": [
+        {
+          "time_s": 0,
+          "pressure_pa": 15500000,
+          "void_fraction": 0,
+          "vapor_enthalpy_j_kg": 2800000,
+          "liquid_enthalpy_j_kg": 1484251.033
+        },
+        {
+          "time_s": 1200,
+          "pressure_pa": 15500000,
+          "void_fraction": 0,
+          "vapor_enthalpy_j_kg": 2800000,
+          "liquid_enthalpy_j_kg": 1484251.033
+        }
+      ]
+    },
+    {
+      "boundary_id": "primary_outlet_state",
+      "interpolation": "linear",
+      "points": [
+        {
+          "time_s": 0,
+          "pressure_pa": 15400000,
+          "void_fraction": 0,
+          "vapor_enthalpy_j_kg": 2800000,
+          "liquid_enthalpy_j_kg": 1337712.764
+        },
+        {
+          "time_s": 1200,
+          "pressure_pa": 15400000,
+          "void_fraction": 0,
+          "vapor_enthalpy_j_kg": 2800000,
+          "liquid_enthalpy_j_kg": 1337712.764
+        }
+      ]
+    },
+    {
+      "boundary_id": "cooling_water_inlet_state",
+      "interpolation": "linear",
+      "points": [
+        {
+          "time_s": 0,
+          "pressure_pa": 400000,
+          "void_fraction": 0,
+          "vapor_enthalpy_j_kg": 2750000,
+          "liquid_enthalpy_j_kg": 84294.108
+        },
+        {
+          "time_s": 1200,
+          "pressure_pa": 400000,
+          "void_fraction": 0,
+          "vapor_enthalpy_j_kg": 2750000,
+          "liquid_enthalpy_j_kg": 84294.108
+        }
+      ]
+    },
+    {
+      "boundary_id": "cooling_water_outlet_state",
+      "interpolation": "linear",
+      "points": [
+        {
+          "time_s": 0,
+          "pressure_pa": 300000,
+          "void_fraction": 0,
+          "vapor_enthalpy_j_kg": 2750000,
+          "liquid_enthalpy_j_kg": 126014.923
+        },
+        {
+          "time_s": 1200,
+          "pressure_pa": 300000,
+          "void_fraction": 0,
+          "vapor_enthalpy_j_kg": 2750000,
+          "liquid_enthalpy_j_kg": 126014.923
+        }
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "main_steam_valve_opening",
+      "initial_value": 1,
+      "minimum": 0.05,
+      "maximum": 1,
+      "initial_sequence": 0,
+      "display_name_zh": "主蒸汽调节阀—阀门开度指令",
+      "description_zh": "直接调节主蒸汽调节阀—阀门开度指令。",
+      "unit": "1"
+    },
+    {
+      "id": "zero_turbine_drive",
+      "initial_value": 0,
+      "minimum": -100000,
+      "maximum": 100000,
+      "initial_sequence": 0,
+      "display_name_zh": "汽轮发电机轴系—原动机侧驱动转矩（固定值）",
+      "description_zh": "向汽轮发电机轴系—原动机侧驱动转矩持续写入固定值，供方程装配使用；正常操作时无需调整。",
+      "unit": "N*m"
+    },
+    {
+      "id": "generator_load",
+      "initial_value": 63662,
+      "minimum": -100000,
+      "maximum": 100000,
+      "initial_sequence": 0,
+      "display_name_zh": "汽轮发电机轴系—负载侧阻力矩",
+      "description_zh": "直接调节汽轮发电机轴系—负载侧阻力矩。",
+      "unit": "N*m"
+    },
+    {
+      "id": "feedwater_pump_motor_torque",
+      "initial_value": 701.95,
+      "minimum": -1500,
+      "maximum": 1500,
+      "initial_sequence": 0,
+      "display_name_zh": "给水泵轴系—原动机侧驱动转矩",
+      "description_zh": "直接调节给水泵轴系—原动机侧驱动转矩。",
+      "unit": "N*m"
+    },
+    {
+      "id": "zero_pump_load",
+      "initial_value": 0,
+      "minimum": -1500,
+      "maximum": 1500,
+      "initial_sequence": 0,
+      "display_name_zh": "给水泵轴系—负载侧阻力矩（固定值）",
+      "description_zh": "向给水泵轴系—负载侧阻力矩持续写入固定值，供方程装配使用；正常操作时无需调整。",
+      "unit": "N*m"
+    },
+    {
+      "id": "blowdown_return_opening",
+      "initial_value": 1,
+      "minimum": 0,
+      "maximum": 1,
+      "initial_sequence": 0,
+      "display_name_zh": "排污回流阀—阀门开度指令",
+      "description_zh": "直接调节排污回流阀—阀门开度指令。",
+      "unit": "1"
+    },
+    {
+      "id": "steam_generator_blowdown_flow",
+      "initial_value": 0.527007661,
+      "minimum": 0,
+      "maximum": 1.5,
+      "initial_sequence": 0,
+      "display_name_zh": "自然循环蒸汽发生器—排污质量流量设定值",
+      "description_zh": "直接调节自然循环蒸汽发生器—排污质量流量设定值。",
+      "unit": "kg/s"
+    }
+  ],
+  "events": [],
+  "device_commands": [
+    {
+      "device_id": "main_steam_regulating_valve",
+      "device_input": "opening_command",
+      "input_id": "main_steam_valve_opening"
+    },
+    {
+      "device_id": "turbine_generator_shaft",
+      "device_input": "driving_torque_nm",
+      "input_id": "zero_turbine_drive"
+    },
+    {
+      "device_id": "turbine_generator_shaft",
+      "device_input": "load_torque_nm",
+      "input_id": "generator_load"
+    },
+    {
+      "device_id": "feedwater_pump_shaft",
+      "device_input": "driving_torque_nm",
+      "input_id": "feedwater_pump_motor_torque"
+    },
+    {
+      "device_id": "feedwater_pump_shaft",
+      "device_input": "load_torque_nm",
+      "input_id": "zero_pump_load"
+    },
+    {
+      "device_id": "blowdown_return_valve",
+      "device_input": "opening_command",
+      "input_id": "blowdown_return_opening"
+    },
+    {
+      "device_id": "steam_generator",
+      "device_input": "blowdown_mass_flow_setpoint_kg_s",
+      "input_id": "steam_generator_blowdown_flow"
+    }
+  ],
+  "controllers": [],
+  "operator_boundary_controls": [],
+  "device_input_programs": []
+}

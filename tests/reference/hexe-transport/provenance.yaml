@@ -1,0 +1,36 @@
+schema_version: 1
+record_id: hexe_cantera_3_2_0_mixture_averaged_v1
+generated_utc: 2026-08-09T00:00:00Z
+reference_implementation:
+  name: Cantera
+  version: 3.2.0
+  transport_model: mixture-averaged
+  source_url: https://github.com/Cantera/cantera
+mixture:
+  helium_mole_fraction: 0.717202565428384
+  xenon_mole_fraction: 0.282797434571616
+  target_molar_mass_kg_mol: 0.04
+species_transport_parameters:
+  helium:
+    geometry: atom
+    lennard_jones_diameter_angstrom: 2.576
+    lennard_jones_well_depth_k: 10.2
+    polarizability_angstrom3: 0.204
+  xenon:
+    geometry: atom
+    lennard_jones_diameter_angstrom: 4.047
+    lennard_jones_well_depth_k: 231.0
+    polarizability_angstrom3: 4.044
+calculation:
+  pressure_pa: 100000
+  temperatures_k: [250, 300, 400, 500, 600, 800, 1000, 1200, 1500]
+  pure_species_fit_range_k: [200, 2000]
+  pts_use_envelope_k: [250, 1500]
+  viscosity_mixing_rule: Wilke
+  conductivity_mixing_rule: arithmetic_harmonic_mean
+limitations:
+  - Dilute ideal-gas transport; pressure dependence and dense-gas corrections are not represented.
+  - The table validates numerical agreement with the stated reference implementation, not experimental uncertainty.
+regeneration_command: >-
+  python tests/tools/generate_hexe_cantera_reference.py
+  --output tests/reference/hexe-transport/cantera-3.2.0-mixture-averaged.csv

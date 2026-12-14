@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "units": "SI",
+  "pipe_segment_states": [
+    {
+      "id": "primary_inlet",
+      "pressure_pa": 15500000,
+      "state_basis": "pressure_temperature",
+      "temperature_k": 598.1500010280602
+    },
+    {
+      "id": "primary_outlet",
+      "pressure_pa": 15400000,
+      "state_basis": "pressure_temperature",
+      "temperature_k": 573.1500001345971
+    },
+    {
+      "id": "main_steam_header",
+      "pressure_pa": 6422152.743715849,
+      "state_basis": "pressure_temperature",
+      "temperature_k": 553.6216931495362
+    },
+    {
+      "id": "turbine_steam_chest",
+      "pressure_pa": 6320000,
+      "state_basis": "pressure_temperature",
+      "temperature_k": 552.3245176703217
+    },
+    {
+      "id": "feedwater_header",
+      "pressure_pa": 6262516.692899132,
+      "state_basis": "pressure_temperature",
+      "temperature_k": 320.6215771745898
+    },
+    {
+      "id": "blowdown_header",
+      "pressure_pa": 6231630.929902664,
+      "state_basis": "pressure_temperature",
+      "temperature_k": 548.3548043695384
+    },
+    {
+      "id": "hotwell_and_pump_suction",
+      "pressure_pa": 12748.547967452,
+      "state_basis": "pressure_temperature",
+      "temperature_k": 319.9798845556548
+    },
+    {
+      "id": "cooling_water_inlet",
+      "pressure_pa": 400000,
+      "state_basis": "pressure_temperature",
+      "temperature_k": 293.1499999232779
+    },
+    {
+      "id": "cooling_water_outlet",
+      "pressure_pa": 300000,
+      "state_basis": "pressure_temperature",
+      "temperature_k": 303.1500000431744
+    }
+  ],
+  "flow_states": [
+    {
+      "id": "main_steam_valve_path",
+      "mass_flow_kg_s": 26.728160403
+    },
+    {
+      "id": "blowdown_pressure_recovery_path",
+      "mass_flow_kg_s": 0.526954746082713
+    }
+  ],
+  "device_states": [
+    {
+      "id": "turbine_generator_shaft",
+      "driver_speed_rad_s": 314.1592653589793,
+      "load_speed_rad_s": 314.1592653589793,
+      "relative_angle_rad": 0.063660194981874
+    },
+    {
+      "id": "feedwater_pump_shaft",
+      "driver_speed_rad_s": 314.5015,
+      "load_speed_rad_s": 314.5015,
+      "relative_angle_rad": 0.0070195
+    },
+    {
+      "id": "wet_exhaust_control_volume",
+      "pressure_pa": 9261.212107894,
+      "state_basis": "pressure_void_phase_temperatures",
+      "void_fraction": 0.999975,
+      "vapor_temperature_k": 319.0826250919057,
+      "liquid_temperature_k": 315.8440778772824
+    },
+    {
+      "id": "main_steam_regulating_valve",
+      "opening": 1
+    },
+    {
+      "id": "blowdown_return_valve",
+      "opening": 1
+    }
+  ],
+  "connection_states": [
+    {
+      "id": "steam_generator",
+      "secondary_pressure_pa": 6241707.558472225,
+      "secondary_liquid_level_fraction": 0.5,
+      "preheater_liquid_inventory_factor": 1.020025176561508,
+      "separator_liquid_inventory_factor": 0.982031393126428,
+      "downcomer_liquid_fill_fraction": 1.0,
+      "separator_vapor_pressure_pa": 6442871.409383975,
+      "separator_outlet_vapor_mass_fraction": 1,
+      "primary_mass_flow_kg_s": 467.35,
+      "feedwater_mass_flow_kg_s": 27.255,
+      "steam_mass_flow_kg_s": 26.728,
+      "blowdown_mass_flow_kg_s": 0.527007661,
+      "circulation_mass_flow_kg_s": 129.879271138,
+      "riser_segment_void_fraction": [
+        0.494195029405,
+        0.673858283311,
+        0.76677834088,
+        0.823559728987
+      ],
+      "wall_temperature_k": [
+        571.172312724,
+        567.559377342,
+        564.378217514,
+        561.63144877
+      ],
+      "secondary_internal_state_basis": "pressure_temperature",
+      "preheater_liquid_temperature_k": 536.653731882742,
+      "separator_liquid_temperature_k": 551.3254487885677,
+      "downcomer_liquid_temperature_k": 548.3147825011208,
+      "separator_vapor_temperature_k": 553.8845659554937,
+      "primary_state_basis": "pressure_temperature",
+      "primary_segment_outlet_temperature_k": [
+        590.5112969010689,
+        583.7256248260019,
+        577.820609108822,
+        572.7633787531802
+      ]
+    },
+    {
+      "id": "condensing_turbine_stage_group",
+      "mass_flow_kg_s": 26.728160403,
+      "transmitted_torque_nm": 63659.112304058
+    },
+    {
+      "id": "main_surface_condenser",
+      "shell_pressure_pa": 8225.212769821,
+      "hotwell_level_fraction": 0.5,
+      "steam_mass_flow_kg_s": 26.728180776,
+      "condensate_mass_flow_kg_s": 26.7282,
+      "cooling_water_mass_flow_kg_s": 1151.935,
+      "wall_temperature_k": [
+        307.245313704,
+        307.840280436,
+        308.390729591,
+        308.899980964,
+        309.37110915,
+        309.806961165,
+        310.210172893,
+        310.583184432
+      ],
+      "cooling_water_state_basis": "pressure_temperature",
+      "cooling_water_segment_outlet_temperature_k": [
+        294.809340630011,
+        296.3343295039586,
+        297.7453357893875,
+        299.05082657873237,
+        300.25865307432997,
+        301.3760918951246,
+        302.4098846392728,
+        303.3662754250715
+      ]
+    },
+    {
+      "id": "main_feedwater_pump",
+      "mass_flow_kg_s": 27.255,
+      "transmitted_torque_nm": 701.95
+    }
+  ]
+}

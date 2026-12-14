@@ -1,0 +1,328 @@
+{
+  "schema_version": 2,
+  "duration_s": 1200,
+  "sample_period_s": 0.02,
+  "boundary_programs": [
+    {
+      "boundary_id": "primary_inlet_state",
+      "interpolation": "linear",
+      "points": [
+        {
+          "time_s": 0,
+          "pressure_pa": 15500000,
+          "void_fraction": 0,
+          "vapor_enthalpy_j_kg": 2800000,
+          "liquid_enthalpy_j_kg": 1484251.033
+        },
+        {
+          "time_s": 1200,
+          "pressure_pa": 15500000,
+          "void_fraction": 0,
+          "vapor_enthalpy_j_kg": 2800000,
+          "liquid_enthalpy_j_kg": 1484251.033
+        }
+      ]
+    },
+    {
+      "boundary_id": "primary_outlet_state",
+      "interpolation": "linear",
+      "points": [
+        {
+          "time_s": 0,
+          "pressure_pa": 15400000,
+          "void_fraction": 0,
+          "vapor_enthalpy_j_kg": 2800000,
+          "liquid_enthalpy_j_kg": 1337712.764
+        },
+        {
+          "time_s": 1200,
+          "pressure_pa": 15400000,
+          "void_fraction": 0,
+          "vapor_enthalpy_j_kg": 2800000,
+          "liquid_enthalpy_j_kg": 1337712.764
+        }
+      ]
+    },
+    {
+      "boundary_id": "cooling_water_inlet_state",
+      "interpolation": "linear",
+      "points": [
+        {
+          "time_s": 0,
+          "pressure_pa": 400000,
+          "void_fraction": 0,
+          "vapor_enthalpy_j_kg": 2750000,
+          "liquid_enthalpy_j_kg": 84294.108
+        },
+        {
+          "time_s": 1200,
+          "pressure_pa": 400000,
+          "void_fraction": 0,
+          "vapor_enthalpy_j_kg": 2750000,
+          "liquid_enthalpy_j_kg": 84294.108
+        }
+      ]
+    },
+    {
+      "boundary_id": "cooling_water_outlet_state",
+      "interpolation": "linear",
+      "points": [
+        {
+          "time_s": 0,
+          "pressure_pa": 300000,
+          "void_fraction": 0,
+          "vapor_enthalpy_j_kg": 2750000,
+          "liquid_enthalpy_j_kg": 126014.923
+        },
+        {
+          "time_s": 1200,
+          "pressure_pa": 300000,
+          "void_fraction": 0,
+          "vapor_enthalpy_j_kg": 2750000,
+          "liquid_enthalpy_j_kg": 126014.923
+        }
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "generator_load",
+      "initial_value": 63662,
+      "minimum": -100000,
+      "maximum": 100000,
+      "initial_sequence": 0,
+      "maximum_rise_rate_per_s": 6000,
+      "maximum_fall_rate_per_s": 6000,
+      "display_name_zh": "汽轮发电机轴系—负载侧阻力矩",
+      "description_zh": "直接调节汽轮发电机轴系—负载侧阻力矩。",
+      "unit": "N*m"
+    },
+    {
+      "id": "main_steam_pressure_setpoint",
+      "initial_value": 6635000,
+      "minimum": 3317500,
+      "maximum": 9000000,
+      "initial_sequence": 0,
+      "maximum_rise_rate_per_s": 20000,
+      "maximum_fall_rate_per_s": 20000,
+      "display_name_zh": "主蒸汽母管—压力设定值",
+      "description_zh": "作为主蒸汽母管—压力自动控制的目标值；运行中可手动调整或按时间改变。",
+      "unit": "Pa"
+    },
+    {
+      "id": "blowdown_return_opening",
+      "initial_value": 1,
+      "minimum": 0,
+      "maximum": 1,
+      "initial_sequence": 0,
+      "display_name_zh": "排污回流阀—阀门开度指令",
+      "description_zh": "直接调节排污回流阀—阀门开度指令。",
+      "unit": "1"
+    },
+    {
+      "id": "steam_generator_blowdown_flow",
+      "initial_value": 0.527007661,
+      "minimum": 0,
+      "maximum": 1.5,
+      "initial_sequence": 0,
+      "display_name_zh": "自然循环蒸汽发生器—排污质量流量设定值",
+      "description_zh": "直接调节自然循环蒸汽发生器—排污质量流量设定值。",
+      "unit": "kg/s"
+    },
+    {
+      "id": "governor_automatic_mode",
+      "initial_value": 1,
+      "minimum": 0,
+      "maximum": 1,
+      "initial_sequence": 0,
+      "display_name_zh": "主蒸汽调节阀—阀门开度指令—自动/手动控制方式",
+      "description_zh": "切换主蒸汽调节阀—阀门开度指令由自动控制器计算或采用手动给定值。",
+      "unit": "1"
+    },
+    {
+      "id": "governor_manual_output",
+      "initial_value": 1,
+      "minimum": 0.05,
+      "maximum": 1,
+      "initial_sequence": 0,
+      "display_name_zh": "主蒸汽调节阀—阀门开度指令—手动给定值",
+      "description_zh": "自动控制退出时，直接作为主蒸汽调节阀—阀门开度指令的手动给定值。",
+      "unit": "1"
+    },
+    {
+      "id": "steam_generator_three_element_level_automatic_mode",
+      "initial_value": 1,
+      "minimum": 0,
+      "maximum": 1,
+      "initial_sequence": 0,
+      "display_name_zh": "蒸汽发生器三冲量水位控制—控制方式",
+      "description_zh": "切换蒸汽发生器三冲量水位控制的自动控制和手动输出；1表示自动，0表示手动。",
+      "unit": "1"
+    },
+    {
+      "id": "steam_generator_three_element_level_manual_output",
+      "initial_value": 701.95,
+      "minimum": 250,
+      "maximum": 1000,
+      "initial_sequence": 0,
+      "display_name_zh": "蒸汽发生器三冲量水位控制—手动输出",
+      "description_zh": "蒸汽发生器三冲量水位控制切换到手动方式后采用的执行参数给定值。",
+      "unit": "N*m"
+    },
+    {
+      "id": "main_steam_pressure_heat_source_coordinator_automatic_mode",
+      "initial_value": 1,
+      "minimum": 0,
+      "maximum": 1,
+      "initial_sequence": 0,
+      "display_name_zh": "主蒸汽压力—一次侧热源协调控制—控制方式",
+      "description_zh": "切换主蒸汽压力—一次侧热源协调控制的自动控制和手动输出；1表示自动，0表示手动。",
+      "unit": "1"
+    },
+    {
+      "id": "main_steam_pressure_heat_source_coordinator_manual_output",
+      "initial_value": 0,
+      "minimum": -250000,
+      "maximum": 100000,
+      "initial_sequence": 0,
+      "display_name_zh": "主蒸汽压力—一次侧热源协调控制—手动输出",
+      "description_zh": "主蒸汽压力—一次侧热源协调控制切换到手动方式后采用的执行参数给定值。",
+      "unit": "J/kg"
+    }
+  ],
+  "events": [],
+  "device_commands": [
+    {
+      "device_id": "turbine_generator_shaft",
+      "device_input": "load_torque_nm",
+      "input_id": "generator_load"
+    },
+    {
+      "device_id": "blowdown_return_valve",
+      "device_input": "opening_command",
+      "input_id": "blowdown_return_opening"
+    },
+    {
+      "device_id": "steam_generator",
+      "device_input": "blowdown_mass_flow_setpoint_kg_s",
+      "input_id": "steam_generator_blowdown_flow"
+    }
+  ],
+  "controllers": [
+    {
+      "id": "steam_generator_three_element_level",
+      "display_name_zh": "蒸汽发生器三冲量水位控制",
+      "type": "pi_multi_measurement_to_device_input",
+      "period_s": 0.02,
+      "phase_s": 0,
+      "measurement_terms": [
+        {
+          "device_id": "steam_generator",
+          "measurement": "indicated_level_m",
+          "coefficient": 4
+        },
+        {
+          "device_id": "steam_generator",
+          "measurement": "feedwater_mass_flow_kg_s",
+          "coefficient": 1
+        },
+        {
+          "device_id": "steam_generator",
+          "measurement": "steam_mass_flow_kg_s",
+          "coefficient": -1
+        }
+      ],
+      "setpoint_program": [
+        {
+          "time_s": 0,
+          "value": 13.024216506566413
+        },
+        {
+          "time_s": 1200,
+          "value": 13.024216506566413
+        }
+      ],
+      "output_device_id": "feedwater_pump_shaft",
+      "output_device_input": "driving_torque_nm",
+      "proportional_gain": 20,
+      "integral_gain_per_s": 0.8,
+      "bias": 701.95,
+      "initial_integral": 0,
+      "integral_minimum": -451.95,
+      "integral_maximum": 298.05,
+      "output_minimum": 250,
+      "output_maximum": 1000,
+      "anti_windup_gain_per_s": 0.5,
+      "maximum_output_rise_per_s": 12,
+      "maximum_output_fall_per_s": 12,
+      "measurement_filter_time_constant_s": 0.5,
+      "automatic_mode_input_id": "steam_generator_three_element_level_automatic_mode",
+      "manual_output_input_id": "steam_generator_three_element_level_manual_output"
+    },
+    {
+      "id": "turbine_speed_governor",
+      "display_name_zh": "汽轮机转速控制",
+      "type": "pi_multi_measurement_to_device_input",
+      "period_s": 0.02,
+      "phase_s": 0,
+      "measurement_terms": [
+        {
+          "device_id": "turbine_generator_shaft",
+          "measurement": "driver_speed_rpm",
+          "coefficient": 1
+        }
+      ],
+      "setpoint_program": [
+        {
+          "time_s": 0,
+          "value": 3000
+        },
+        {
+          "time_s": 1200,
+          "value": 3000
+        }
+      ],
+      "output_device_id": "main_steam_regulating_valve",
+      "output_device_input": "opening_command",
+      "proportional_gain": 0.00400959234717361,
+      "integral_gain_per_s": 0.002,
+      "bias": 1,
+      "initial_integral": 0,
+      "integral_minimum": -0.95,
+      "integral_maximum": 0.2,
+      "output_minimum": 0.05,
+      "output_maximum": 1,
+      "anti_windup_gain_per_s": 1,
+      "maximum_output_rise_per_s": 0.6,
+      "maximum_output_fall_per_s": 0.6,
+      "measurement_filter_time_constant_s": 0.2,
+      "automatic_mode_input_id": "governor_automatic_mode",
+      "manual_output_input_id": "governor_manual_output"
+    },
+    {
+      "id": "main_steam_pressure_heat_source_coordinator",
+      "display_name_zh": "主蒸汽压力—一次侧热源协调控制",
+      "type": "pi_pipe_segment_measurement_to_boundary_liquid_enthalpy_offset",
+      "period_s": 0.02,
+      "phase_s": 0,
+      "measurement_pipe_segment_id": "main_steam_header",
+      "setpoint": 6635000,
+      "setpoint_input_id": "main_steam_pressure_setpoint",
+      "output_boundary_id": "primary_inlet_state",
+      "proportional_gain": 0.3,
+      "integral_gain_per_s": 0.005,
+      "bias": 0,
+      "initial_integral": 0,
+      "integral_minimum": -250000,
+      "integral_maximum": 100000,
+      "output_minimum": -250000,
+      "output_maximum": 100000,
+      "anti_windup_gain_per_s": 1,
+      "measurement_filter_time_constant_s": 0.5,
+      "automatic_mode_input_id": "main_steam_pressure_heat_source_coordinator_automatic_mode",
+      "manual_output_input_id": "main_steam_pressure_heat_source_coordinator_manual_output"
+    }
+  ],
+  "operator_boundary_controls": [],
+  "device_input_programs": []
+}

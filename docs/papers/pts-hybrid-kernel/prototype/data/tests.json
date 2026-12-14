@@ -1,0 +1,177 @@
+{
+  "controller": [
+    {
+      "period_ms": 20,
+      "updates": 3000,
+      "observations": 300,
+      "placement": {
+        "speed": 0.0,
+        "opening": 0.0,
+        "flow": 0.0,
+        "header": 0.0,
+        "chest": 0.0,
+        "alpha": 0.0,
+        "generator": 0.0,
+        "torque": 0.0
+      },
+      "period": {
+        "speed": 0.0,
+        "opening": 0.0,
+        "flow": 0.0,
+        "header": 0.0,
+        "chest": 0.0,
+        "alpha": 0.0,
+        "generator": 0.0,
+        "torque": 0.0
+      },
+      "pressure_at_load_kPa": 0.0,
+      "rpm_at_load": 0.0,
+      "peak_pressure_time_s": null
+    },
+    {
+      "period_ms": 100,
+      "updates": 600,
+      "observations": 300,
+      "placement": {
+        "speed": 0.0,
+        "opening": 0.0,
+        "flow": 0.0,
+        "header": 0.0,
+        "chest": 0.0,
+        "alpha": 0.0,
+        "generator": 0.0,
+        "torque": 0.0
+      },
+      "period": {
+        "speed": 0.7160333381172734,
+        "opening": 0.0030228028434010623,
+        "flow": 0.05500789505016357,
+        "header": 3.144235673387535,
+        "chest": 14.259904583651572,
+        "alpha": 6.837546948079698e-06,
+        "generator": 0.7171064447983464,
+        "torque": 160.1906672037003
+      },
+      "pressure_at_load_kPa": -0.006244462799280882,
+      "rpm_at_load": 0.0005834883759421896,
+      "peak_pressure_time_s": 45.2
+    },
+    {
+      "period_ms": 200,
+      "updates": 300,
+      "observations": 300,
+      "placement": {
+        "speed": 0.0,
+        "opening": 0.0,
+        "flow": 0.0,
+        "header": 0.0,
+        "chest": 0.0,
+        "alpha": 0.0,
+        "generator": 0.0,
+        "torque": 0.0
+      },
+      "period": {
+        "speed": 1.5936972572311754,
+        "opening": 0.006590540827451807,
+        "flow": 0.11766435985034107,
+        "header": 6.778988133585081,
+        "chest": 30.733318412409165,
+        "alpha": 5.2183023095286885e-05,
+        "generator": 1.5953237537985068,
+        "torque": 340.59559124123916
+      },
+      "pressure_at_load_kPa": 0.0001292222300544381,
+      "rpm_at_load": 0.0018070541918123262,
+      "peak_pressure_time_s": 45.2
+    }
+  ],
+  "retry": {
+    "cases": [
+      {
+        "cap": 3,
+        "allowed": [
+          1,
+          2,
+          4
+        ],
+        "accepted": 2085,
+        "splits": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "first_failure": 2086
+      },
+      {
+        "cap": 4,
+        "allowed": [
+          1,
+          2,
+          4
+        ],
+        "accepted": 2086,
+        "splits": [],
+        "first_failure": 2087
+      },
+      {
+        "cap": 5,
+        "allowed": [
+          1
+        ],
+        "accepted": 2086,
+        "splits": [],
+        "first_failure": 2087
+      },
+      {
+        "cap": 5,
+        "allowed": [
+          1,
+          2,
+          4
+        ],
+        "accepted": 3000,
+        "splits": [
+          [
+            2087,
+            2
+          ]
+        ],
+        "first_failure": null
+      },
+      {
+        "cap": 10,
+        "allowed": [
+          1,
+          2,
+          4
+        ],
+        "accepted": 3000,
+        "splits": [],
+        "first_failure": null
+      }
+    ],
+    "rollback": {
+      "begin": 41.6,
+      "requested": 41.8,
+      "returned": 41.6,
+      "unchanged": 8
+    },
+    "first_difference_s": 41.74,
+    "default_iterations_2087": 6,
+    "peak_abs_Pa": 55.292894173413515,
+    "peak_time_s": 41.98,
+    "first_liquid_s": 41.72
+  },
+  "table_sha256": "faf4d743cc753ec7df094b07d1264d81135b028402243ed7fd7142500ddf3120",
+  "files": {
+    "docs/papers/pts-hybrid-kernel/prototype/reproduction/feedback.py": "4c06634fb2cc5fcab4a853ea12c6342e56a4da5312ffcad7c380a2d8eb9e0fd7",
+    "docs/papers/pts-hybrid-kernel/transient/data/audit.json": "0b8f3b14ea5c67de366d9aec489aa778233c1b1a8e66cdc2ddc2e4822c76980a",
+    "src/runtime/runtime_program_compile.cpp": "00a7237b7b1e82520b8f5d674a666f058186e0c5375bc84f96a4e613d48c250f",
+    "src/model/engineering_input.cpp": "23c93d74a02b3195151ffe5ee991c19565068ed4448de872ac1316471fef8f6d"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "mode": "RT",
+  "outer_step_s": 0.02,
+  "deadline_s": 0.02,
+  "allowed_substeps": [1, 2, 4],
+  "max_newton_iterations": 10,
+  "max_linear_solves": 56,
+  "residual_tolerance": 1e-5,
+  "increment_tolerance": 1e-8,
+  "on_failure": "stop"
+}
